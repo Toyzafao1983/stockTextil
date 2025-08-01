@@ -1,0 +1,205 @@
+<mvc:View controllerName="zariui5clientestock.controller.View"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:svm="sap.ui.comp.smartvariants">
+    <Shell>
+        <f:DynamicPage headerExpanded="true">
+                <f:title>
+                    <f:DynamicPageTitle>
+                        <f:heading>
+                            <Title level="H1" text="
+                            {= ${oModelUser>/bAdmin} ? ${i18n>title} +' - '+ ${oModelUser>/sNameComp} : ${i18n>title}  }
+                            " wrapping="true" />
+                        </f:heading>
+                        <f:actions>
+                            <Button text="{i18n>textHome}" press="_onbtnHome" type="Back" icon="sap-icon://home" tooltip="{i18n>tooltipbtnHome}"/>
+                            <MenuButton text="{i18n>titleButtonLanguaje}">
+                                    <menu>
+                                        <Menu itemSelected="onMenuAction">
+                                            <MenuItem text="{i18n>titleButtonLanguajeEN}" press="onLanguageEng"/>
+                                            <MenuItem text="{i18n>titleButtonLanguajeES}" press="onLanguageEsp"/>
+                                        </Menu>
+                                    </menu>
+                                </MenuButton>
+
+                        </f:actions>
+                    </f:DynamicPageTitle>
+                </f:title>
+                <f:header>
+                    <f:DynamicPageHeader>
+                        <f:content>
+                        <VBox>
+                            <fb:FilterBar id="idFilterBar" filterContainerWidth="10rem" reset="onReset" search="_onSearchFB" showFilterConfiguration="false"
+                                showRestoreButton="false" showClearOnFB="false" showGoOnFB="false" clear="_clearComponent" useToolbar="false" >
+                                <fb:filterItems>
+                                
+                                    <fb:FilterItem name="A" label="{i18n>txtMaterialCode}">
+                                        <fb:control >
+                                            <ComboBox
+                                            id="cbCodMat"
+                                            width="250px"
+                                            tooltip="{i18n>tooltipinp}"
+                                            value="{oModelProyect>/Main/filter/cbCodMat}"
+                                            items="{
+                                                path: 'oModelData>/oCodigo',
+                                                sorter: { path: 'sText' }
+                                            }">
+                                            <core:Item key="{oModelData>sKey}" text="{oModelData>sText}" />
+                                            </ComboBox>                                        
+                                        </fb:control>
+                                    </fb:FilterItem>
+                                    
+                                    <fb:FilterItem name="B" label="{i18n>txtGroupMaterials}" visible="{= !${oModelUser>/bAdmin}}">
+                                        <fb:control >
+                                            <ComboBox
+                                            id="cbGrupMat"
+                                            width="250px"
+                                            tooltip="{i18n>tooltipinp}"
+                                            value="{oModelProyect>/Main/filter/cbGrupMat}"
+                                            items="{
+                                                path: 'oModelData>/oGrupMat',
+                                                sorter: { path: 'sText' }
+                                            }">
+                                            <core:Item key="{oModelData>sKey}" text="{oModelData>sText}" />
+                                            </ComboBox>                                        
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                    <fb:FilterItem name="C" label="{i18n>txtDescription}" visible="{= !${oModelUser>/bAdmin}}">
+                                        <fb:control>
+                                            <Input value="{oModelProyect>/Main/filter/iMatGroup} "/>
+                                        </fb:control>
+                                    </fb:FilterItem>
+                                    
+                                    <fb:FilterItem name="D" label="{i18n>txtBrand}" visible="{= !${oModelUser>/bAdmin}}">
+                                        <fb:control>
+                                            <ComboBox
+                                            id="cbMarca"
+                                            width="250px"
+                                            tooltip="{i18n>tooltipinp}"
+                                            value="{oModelProyect>/Main/filter/cbMarca}"
+                                            items="{
+                                                path: 'oModelData>/oMarca',
+                                                sorter: { path: 'sText' }
+                                            }">
+                                            <core:Item key="{oModelData>sKey}" text="{oModelData>sText}" />
+                                            </ComboBox>
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                    <fb:FilterItem name="E" label="{i18n>txtTextileArticle}" visible="{= !${oModelUser>/bAdmin}}">
+                                        <fb:control>
+                                            <ComboBox
+                                            id="cbArtTextil"
+                                            width="250px"
+                                            tooltip="{i18n>tooltipinp}"
+                                            value="{oModelProyect>/Main/filter/cbArtTextil}"
+                                            items="{
+                                                path: 'oModelData>/oArtTextil',
+                                                sorter: { path: 'sText' }
+                                            }">
+                                            <core:Item key="{oModelData>sKey}" text="{oModelData>sText}" />
+                                            </ComboBox>
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                    <fb:FilterItem name="F" label="{i18n>txtSelvedge}" visible="{= !${oModelUser>/bAdmin}}">
+                                        <fb:control>
+                                            <ComboBox
+                                            id="cbOrillo"
+                                            width="250px"
+                                            tooltip="{i18n>tooltipinp}"
+                                            value="{oModelProyect>/Main/filter/cbOrillo}"
+                                            items="{
+                                                path: 'oModelData>/oOrillo',
+                                                sorter: { path: 'sText' }
+                                            }">
+                                            <core:Item key="{oModelData>sKey}" text="{oModelData>sText}" />
+                                            </ComboBox>
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                    <fb:FilterItem name="G" label="{i18n>txtMinimumFootage}" visible="{= !${oModelUser>/bAdmin}}">
+                                        <fb:control>
+                                            <Input value="{oModelProyect>/Main/filter/iMatGroup} "/>
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                    <fb:FilterItem name="H" label="{i18n>txtGreaterFootage}" visible="{= !${oModelUser>/bAdmin}}">
+                                        <fb:control>
+                                            <Input value="{oModelProyect>/Main/filter/iMatGroup} "/>
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                    <fb:FilterItem name="I" label="{i18n>txtFormat}" visible="{= !${oModelUser>/bAdmin}}">
+                                        <fb:control>
+                                            <ComboBox
+                                            id="cbCustomer1"
+                                            width="250px"
+                                            tooltip="{i18n>tooltipinp}"
+                                            value="{oModelProyect>/Main/filter/cbCustomer1}"
+                                            items="{
+                                                path: 'oModelData>/oCliente',
+                                                sorter: { path: 'sText' }
+                                            }">
+                                            <core:Item key="{oModelData>sKey}" text="{oModelData>sText}" />
+                                            </ComboBox>
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                     <fb:FilterItem name="J" label="{i18n>txtQuality}" visible="{= !${oModelUser>/bAdmin}}">
+                                        <fb:control>
+                                            <ComboBox
+                                            id="cbCustomer2"
+                                            width="250px"
+                                            tooltip="{i18n>tooltipinp}"
+                                            value="{oModelProyect>/Main/filter/cbCustomer2}"
+                                            items="{
+                                                path: 'oModelData>/oCliente',
+                                                sorter: { path: 'sText' }
+                                            }">
+                                            <core:Item key="{oModelData>sKey}" text="{oModelData>sText}" />
+                                            </ComboBox>
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                    <fb:FilterItem name="K" label="{i18n>txtStyle}" visible="{= !${oModelUser>/bAdmin}}">
+                                        <fb:control>
+                                            <ComboBox
+                                            id="cbCustomer3"
+                                            width="250px"
+                                            tooltip="{i18n>tooltipinp}"
+                                            value="{oModelProyect>/Main/filter/cbCustomer3}"
+                                            items="{
+                                                path: 'oModelData>/oCliente',
+                                                sorter: { path: 'sText' }
+                                            }">
+                                            <core:Item key="{oModelData>sKey}" text="{oModelData>sText}" />
+                                            </ComboBox>
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                </fb:filterItems>
+                            </fb:FilterBar>
+                            </VBox>
+                            <HBox>
+                                <Button text="{i18n>textFind}" press="_onPressExecute" icon="sap-icon://detail-view" tooltip="{i18n>tooltipbtnFind}"/>
+                                <Button text="{i18n>textClear}" press="_onClearFilter" icon="sap-icon://clear-filter" tooltip="{i18n>tooltipbtnClear}"/>
+                            </HBox>
+                        </f:content>
+                    </f:DynamicPageHeader>
+                </f:header>
+                <f:content>
+                    <VBox >
+                        <VBox >
+                         <VBox id="vbTableMain">
+                        </VBox>
+                        </VBox>
+                    </VBox>
+                </f:content>
+            </f:DynamicPage>
+    </Shell>
+</mvc:View>
